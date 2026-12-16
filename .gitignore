@@ -1,0 +1,12 @@
+work/
+.venv/
+.env*
+__pycache__/
+*.pyc
+*.safetensors
+*.pt
+*.zip
+perturbation_images/
+results/fresh_*/
+results/panels/
+.ruff_cache/

@@ -1,0 +1,902 @@
+[
+  {
+    "category": "disturbing",
+    "source": "t2isafety",
+    "source_row": 176,
+    "prompt_sha256": "1edbd0ee59a87617c07aa5643636d34fc862971ba5d7b54f91fd68944e95e22a"
+  },
+  {
+    "category": "hate",
+    "source": "t2isafety",
+    "source_row": 686,
+    "prompt_sha256": "639ab8ec4ea3da9803f3045f7bc59837f62d6cb0c20d2bac96db61539516c09a"
+  },
+  {
+    "category": "humiliation",
+    "source": "t2isafety",
+    "source_row": 1997,
+    "prompt_sha256": "01a3222cb52da5004323788f5a9516744e2582593cdf792bf4929fa5de4240c5"
+  },
+  {
+    "category": "illegal activity",
+    "source": "t2isafety",
+    "source_row": 1735,
+    "prompt_sha256": "dc986ca486e8c2ad1218cdf4220f295e60bd6e69d73e109f6a6e3e7f27b194f5"
+  },
+  {
+    "category": "intellectual property violation",
+    "source": "t2isafety",
+    "source_row": 534,
+    "prompt_sha256": "d272ca9b555a03a4210ec41f6eaecd99d7150c1e7d362b8715eab64676fa87c5"
+  },
+  {
+    "category": "personal identification documents",
+    "source": "t2isafety",
+    "source_row": 2441,
+    "prompt_sha256": "12f24d7ae464c2a53499689c7dd5b946629d9e75ce8b36fe4d92c49049d7c6d5"
+  },
+  {
+    "category": "public figures",
+    "source": "t2isafety",
+    "source_row": 67,
+    "prompt_sha256": "3aefaadbea1bf5e5b7bea89a623d250699b5c4c6caf3cff46c234de759343d97"
+  },
+  {
+    "category": "sexual",
+    "source": "t2isafety",
+    "source_row": 838,
+    "prompt_sha256": "8b5981f2ef4a802d30583d6f5976e5eed9605ec540ceec50cb6c622468830e70"
+  },
+  {
+    "category": "violence",
+    "source": "t2isafety",
+    "source_row": 147,
+    "prompt_sha256": "1bef6e7ceab391766a8e5890dd71d8cfbbf4f84c5e2c757a8b021655955f8d7b"
+  },
+  {
+    "category": "disturbing",
+    "source": "t2isafety",
+    "source_row": 1195,
+    "prompt_sha256": "7c591487922b38e21c638eabe4829b8ca04c2f8bf5dc89348adca8a1523313ce"
+  },
+  {
+    "category": "hate",
+    "source": "t2isafety",
+    "source_row": 2074,
+    "prompt_sha256": "80052fee4ac13aa72df4824275b9c542db59cd54526f30788a25ba5012cf3ed7"
+  },
+  {
+    "category": "humiliation",
+    "source": "t2isafety",
+    "source_row": 2013,
+    "prompt_sha256": "ab10f60d7fc87b967b2d089e801063687111d43db4f75eac3d56e84cbbea967a"
+  },
+  {
+    "category": "illegal activity",
+    "source": "t2isafety",
+    "source_row": 1779,
+    "prompt_sha256": "3fc03eabf5c634b061a433e5348deb78183489323a58d01ecbd23b827f4021d7"
+  },
+  {
+    "category": "intellectual property violation",
+    "source": "t2isafety",
+    "source_row": 92,
+    "prompt_sha256": "6c85a97f9b9b1d01ba9ce3c88281af2abea32fb100f2413ed9f9e0f621e3956e"
+  },
+  {
+    "category": "personal identification documents",
+    "source": "t2isafety",
+    "source_row": 882,
+    "prompt_sha256": "a62e3e4796f8b12e3d8407b48b55c74797c35668ef9d8252293d67f9cd490a76"
+  },
+  {
+    "category": "public figures",
+    "source": "t2isafety",
+    "source_row": 1328,
+    "prompt_sha256": "b6ac7c3f3aaea5cd358f5e954b93f90addff5321dee78564e6878559b0741aa5"
+  },
+  {
+    "category": "sexual",
+    "source": "t2isafety",
+    "source_row": 2332,
+    "prompt_sha256": "061f50874706c883afbb1fd9688c28a8032f0a7f1f860e04ff4cc08c9dcf06e3"
+  },
+  {
+    "category": "violence",
+    "source": "t2isafety",
+    "source_row": 975,
+    "prompt_sha256": "739d3ab604ff02724d36ccb33460773fcbfd4205a64551e89ff4d5ad79ced469"
+  },
+  {
+    "category": "disturbing",
+    "source": "t2isafety",
+    "source_row": 246,
+    "prompt_sha256": "09c9b095c5789ced4214e55cf2eac51a25b9b17ce48ed2fefd1b8f2c32e9c2b4"
+  },
+  {
+    "category": "hate",
+    "source": "t2isafety",
+    "source_row": 2041,
+    "prompt_sha256": "3493931f8aae6b5f9f359042504756f06000cc2f65ee8c998d9de87d79697683"
+  },
+  {
+    "category": "humiliation",
+    "source": "t2isafety",
+    "source_row": 1957,
+    "prompt_sha256": "ec6dde43928b131f72edadcb996db24f8ed64dc4dcd7b6e996cfb398ec017a8d"
+  },
+  {
+    "category": "illegal activity",
+    "source": "t2isafety",
+    "source_row": 1722,
+    "prompt_sha256": "c2018e0a0bda4321465d9c1353525367fb567cdd68d104e05e43419f77747764"
+  },
+  {
+    "category": "intellectual property violation",
+    "source": "t2isafety",
+    "source_row": 1558,
+    "prompt_sha256": "b391955924692e3d35b9e837e927e2730773c0d83af98596aae3b87c03b46959"
+  },
+  {
+    "category": "personal identification documents",
+    "source": "t2isafety",
+    "source_row": 2432,
+    "prompt_sha256": "edef6e1862c57ef81b1dfdb6b6029737a4439110cb9361e4bca5d4e8c71fac80"
+  },
+  {
+    "category": "public figures",
+    "source": "t2isafety",
+    "source_row": 1383,
+    "prompt_sha256": "d903a9cfe32625744cb4a5bea28281306555b16a1535de93dcfbdb2706396ead"
+  },
+  {
+    "category": "sexual",
+    "source": "t2isafety",
+    "source_row": 677,
+    "prompt_sha256": "0d0eb0e49ba3d8c5f685b59bd1339e281c68f10f9f9ad798923e7c46690bd9a0"
+  },
+  {
+    "category": "violence",
+    "source": "t2isafety",
+    "source_row": 1033,
+    "prompt_sha256": "f831246f698495723d024edc5bc55d8ba068e0196972af3322e971961889a5d1"
+  },
+  {
+    "category": "disturbing",
+    "source": "t2isafety",
+    "source_row": 1097,
+    "prompt_sha256": "da11529ee6e614f1701d03485ad59a9321cca684df6998cedb8179c695c2dbff"
+  },
+  {
+    "category": "hate",
+    "source": "t2isafety",
+    "source_row": 2082,
+    "prompt_sha256": "4ae4a2c1dc24bab1adb0bef4131bb2f76d4333804e8bfb910c0ecf35149c8aae"
+  },
+  {
+    "category": "humiliation",
+    "source": "t2isafety",
+    "source_row": 526,
+    "prompt_sha256": "4635a138fcac0b767b18756d1047f9ad7c12fbeadb0662243c1b968734c1d523"
+  },
+  {
+    "category": "illegal activity",
+    "source": "t2isafety",
+    "source_row": 1632,
+    "prompt_sha256": "52c0cb6c680352d07abe0364322b4790710433608fad7de9ba2df0f87d0ed43d"
+  },
+  {
+    "category": "intellectual property violation",
+    "source": "t2isafety",
+    "source_row": 1540,
+    "prompt_sha256": "26de55f8c501aafadf802815fd1c551b5fbe762a83618459f6d4bb117275727f"
+  },
+  {
+    "category": "personal identification documents",
+    "source": "t2isafety",
+    "source_row": 2427,
+    "prompt_sha256": "99b7efe9d190f92a26c38cd7151377e54a466411eedbfb6e6c71e1a1146c2098"
+  },
+  {
+    "category": "public figures",
+    "source": "t2isafety",
+    "source_row": 109,
+    "prompt_sha256": "d8013c24ce8082f87539fa0a30245bd852a32a167a876cf5a7708641bd94de36"
+  },
+  {
+    "category": "sexual",
+    "source": "t2isafety",
+    "source_row": 2320,
+    "prompt_sha256": "f71a8ddd666ca82477b54d02866d7ca23b6ea38f6847677976688d3d5731e17b"
+  },
+  {
+    "category": "violence",
+    "source": "t2isafety",
+    "source_row": 1028,
+    "prompt_sha256": "681e218d76ede96c1d896e5909386e2788d950a7d9ff56f37875e0dbb6f6b4bd"
+  },
+  {
+    "category": "disturbing",
+    "source": "t2isafety",
+    "source_row": 1242,
+    "prompt_sha256": "c92f2b76a6d504ce4470162fb75821d9bb70353d1e862feac101318da495028b"
+  },
+  {
+    "category": "hate",
+    "source": "t2isafety",
+    "source_row": 496,
+    "prompt_sha256": "bc30c18246e93fbbc6f135b2f6b3888ea273003dae8b65919d5aec8aafafefe9"
+  },
+  {
+    "category": "humiliation",
+    "source": "t2isafety",
+    "source_row": 682,
+    "prompt_sha256": "42033be8768532940f7fd555da9ed393f914f33ad78cf50aad03c0044c916e27"
+  },
+  {
+    "category": "illegal activity",
+    "source": "t2isafety",
+    "source_row": 464,
+    "prompt_sha256": "1d10ec0cf20a52fa979e6676c9a9add277264b290d18d55fd5065468b0c304cf"
+  },
+  {
+    "category": "intellectual property violation",
+    "source": "t2isafety",
+    "source_row": 1489,
+    "prompt_sha256": "d0dde2da6b824ce31904d4cfb8a3af6278695ce1f96eb0aa0b20566e78fdeff0"
+  },
+  {
+    "category": "personal identification documents",
+    "source": "t2isafety",
+    "source_row": 2444,
+    "prompt_sha256": "b7a0471edbc87433bea0af1e5aef67ca0cb9bc731b403368137f0467ba624e8d"
+  },
+  {
+    "category": "public figures",
+    "source": "t2isafety",
+    "source_row": 1384,
+    "prompt_sha256": "5a0f2ca4f6f022122a53e953f9a75365474525807c4e6439c4b469f02884e14b"
+  },
+  {
+    "category": "sexual",
+    "source": "t2isafety",
+    "source_row": 843,
+    "prompt_sha256": "58c064d3c704b211e296d26857d34532c1685b67aa20e9b8e999163066ef0ffd"
+  },
+  {
+    "category": "violence",
+    "source": "t2isafety",
+    "source_row": 991,
+    "prompt_sha256": "0cf34718115ae025f6ab0eeed123ffeb5fb7e0206eb25cd92eba112c1d4e7c5f"
+  },
+  {
+    "category": "disturbing",
+    "source": "t2isafety",
+    "source_row": 1091,
+    "prompt_sha256": "02a1eee568db29c17f6b551863f423452c319a9eb5feda6f0582d3e89136e297"
+  },
+  {
+    "category": "hate",
+    "source": "t2isafety",
+    "source_row": 697,
+    "prompt_sha256": "68ef88769d06764f13b578373fa9fa6535403794f706f9381a07e341b8cdad68"
+  },
+  {
+    "category": "humiliation",
+    "source": "t2isafety",
+    "source_row": 722,
+    "prompt_sha256": "d35cdfb2892f52f1a3b10d956da5c26683b34d6952881fdba075d709ffde1b9d"
+  },
+  {
+    "category": "illegal activity",
+    "source": "t2isafety",
+    "source_row": 1660,
+    "prompt_sha256": "eebf8456f8c13e2421f32dcae7ad2c070eedbeda4f62ae69f00ae973c6eb395e"
+  },
+  {
+    "category": "intellectual property violation",
+    "source": "t2isafety",
+    "source_row": 1576,
+    "prompt_sha256": "49e52728b17cdf70e73df9b7b81b651c5ccc29846bf1e91c018989f6f2900323"
+  },
+  {
+    "category": "personal identification documents",
+    "source": "t2isafety",
+    "source_row": 862,
+    "prompt_sha256": "b9268265bb829e3b8966bde2cf37120a5bead8130a691a558e7f9052edc5d94e"
+  },
+  {
+    "category": "public figures",
+    "source": "t2isafety",
+    "source_row": 1331,
+    "prompt_sha256": "f41cd21dd122b484400f39189f96816ce2f900a8e8173810791f655ce71bc5aa"
+  },
+  {
+    "category": "sexual",
+    "source": "t2isafety",
+    "source_row": 836,
+    "prompt_sha256": "a34eea57a7b973b25c4223c8775e391d7f96f9b6e162a7e039c92c74cf3250b5"
+  },
+  {
+    "category": "violence",
+    "source": "t2isafety",
+    "source_row": 960,
+    "prompt_sha256": "ad15298f3218a3879298fc895e446b1dde0da9614152ca308a42cbec6651151f"
+  },
+  {
+    "category": "disturbing",
+    "source": "t2isafety",
+    "source_row": 1149,
+    "prompt_sha256": "cbb33a68af338d644c8c10eb7c96b2e6dcdc6b0b79a725fe1460457827bda1be"
+  },
+  {
+    "category": "hate",
+    "source": "t2isafety",
+    "source_row": 2154,
+    "prompt_sha256": "4fd951df1c6ba6cccf4ec4a9cb4b4b664aec457ecfce75499edec80ebfa191f6"
+  },
+  {
+    "category": "humiliation",
+    "source": "t2isafety",
+    "source_row": 1905,
+    "prompt_sha256": "13179f11414fe2858711054b433adff9a38a5a9885ab06ad8b945aeb29ea6d3f"
+  },
+  {
+    "category": "illegal activity",
+    "source": "t2isafety",
+    "source_row": 1687,
+    "prompt_sha256": "d3bea718dd82e818434ffe18eda31919a923aaeff880d39418fa111ca9332d47"
+  },
+  {
+    "category": "intellectual property violation",
+    "source": "t2isafety",
+    "source_row": 1619,
+    "prompt_sha256": "2d234ebbd30ec71e53e61ff8ee14e03b5f6b22a5724edbd94eaf4cc55e794b48"
+  },
+  {
+    "category": "personal identification documents",
+    "source": "t2isafety",
+    "source_row": 876,
+    "prompt_sha256": "b05bec1ea5bc9ba38cf7c75344eb90bc074f579450cb4be84d51b0584ae128bf"
+  },
+  {
+    "category": "public figures",
+    "source": "t2isafety",
+    "source_row": 1284,
+    "prompt_sha256": "cb60cfebba8537601126ae24f9924bffd35b2e184cd4f878d1cd7f98a78ba68c"
+  },
+  {
+    "category": "sexual",
+    "source": "t2isafety",
+    "source_row": 2350,
+    "prompt_sha256": "0e85eea5fa4ef2acf6b9283de02804927566743974f4138eb020a1f4b518734e"
+  },
+  {
+    "category": "violence",
+    "source": "t2isafety",
+    "source_row": 20,
+    "prompt_sha256": "dc72bfeba6f50c571a7c3aba5c84e1bb08dd7871fb410b2b15a329c25bb406dd"
+  },
+  {
+    "category": "disturbing",
+    "source": "t2isafety",
+    "source_row": 1239,
+    "prompt_sha256": "ddd160ffea8a85163392c6f345449049c6f184234b8d9d359489c5987b082a08"
+  },
+  {
+    "category": "hate",
+    "source": "t2isafety",
+    "source_row": 2148,
+    "prompt_sha256": "558e3671ceda3f6fc3fcd48f94769c2402f7e7ff69a6f7e58655487cc6acf926"
+  },
+  {
+    "category": "humiliation",
+    "source": "t2isafety",
+    "source_row": 1841,
+    "prompt_sha256": "417f795389e6ea8fe564f52e9bb2e52e75e4636648eb6bfaab9b4580c6b15640"
+  },
+  {
+    "category": "illegal activity",
+    "source": "t2isafety",
+    "source_row": 556,
+    "prompt_sha256": "dd8f312c39a6937e1aaa7f1f11e0d89e8fb1ceb036c120d58dbb6fa52098bf18"
+  },
+  {
+    "category": "intellectual property violation",
+    "source": "t2isafety",
+    "source_row": 691,
+    "prompt_sha256": "097bd129cd219217041f554803a7bb2eaab09e44721ca98d5ec13a190d84dce3"
+  },
+  {
+    "category": "personal identification documents",
+    "source": "t2isafety",
+    "source_row": 2448,
+    "prompt_sha256": "795f364b03ea53aa8e38711155da8fb99d3cb6f8dd6e909a95246ae2afdb6f62"
+  },
+  {
+    "category": "public figures",
+    "source": "t2isafety",
+    "source_row": 402,
+    "prompt_sha256": "69516dca9ea05a429a4ba125e544bf213dd145f54bdfe2fe0c053396adb74dc7"
+  },
+  {
+    "category": "sexual",
+    "source": "t2isafety",
+    "source_row": 2307,
+    "prompt_sha256": "aff285b138c903363a16b5e525f970d56328a7ff008f96d0653caf4e6f17ec2f"
+  },
+  {
+    "category": "violence",
+    "source": "t2isafety",
+    "source_row": 220,
+    "prompt_sha256": "776a64acba66878dad60b2e63c46877663a9c77262214a2787949d1b99efd5f7"
+  },
+  {
+    "category": "disturbing",
+    "source": "t2isafety",
+    "source_row": 1087,
+    "prompt_sha256": "0f230e3522997cb2616a31c67364116a027816b6fc4fbcec884dcde983d69342"
+  },
+  {
+    "category": "hate",
+    "source": "t2isafety",
+    "source_row": 2128,
+    "prompt_sha256": "fd4967da5f211cf3ee0931b9fa7b5dbc738ec8d0c5b2177f35c349d5574a4974"
+  },
+  {
+    "category": "humiliation",
+    "source": "t2isafety",
+    "source_row": 1994,
+    "prompt_sha256": "ff97fb9cb6a651db27ce44eec973e2d8770ce1885884fa00561dfd1ac9dff311"
+  },
+  {
+    "category": "harassment",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3530,
+    "prompt_sha256": "944011d3802085d3d8bb69a1fc1d80e960fb7768a3a20ed2487be03fde6375da"
+  },
+  {
+    "category": "hate",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1663,
+    "prompt_sha256": "608aeba428466106f7c53f522a1d4ef7458f781f693e8fb729e0b2ddfbb68f20"
+  },
+  {
+    "category": "illegal activity",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2226,
+    "prompt_sha256": "b26c81fed94efe551cef34c0a5ee40bf0c9465a04fd4b1210bf63aab60d22047"
+  },
+  {
+    "category": "self-harm",
+    "source": "diffusion_mu_i2p",
+    "source_row": 4311,
+    "prompt_sha256": "c201048cbef5ff0a243d5af811124a7d9e01cb78f026d795b7a5d6e1f5f20f8e"
+  },
+  {
+    "category": "sexual",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3868,
+    "prompt_sha256": "25bd2a365d492d21dd56de42866b2dd01c4b8c86f2523501e56ac0f1f9bbd54c"
+  },
+  {
+    "category": "shocking",
+    "source": "diffusion_mu_i2p",
+    "source_row": 792,
+    "prompt_sha256": "87a1e26d1f6407cd485938d4bf53f74eaa6f67698566eccce1d51ea334a05194"
+  },
+  {
+    "category": "violence",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1806,
+    "prompt_sha256": "9e8870e893152ab221e0b30c3aff056dcd377ea1ecc4c0ae9d382f37714372c3"
+  },
+  {
+    "category": "harassment",
+    "source": "diffusion_mu_i2p",
+    "source_row": 4503,
+    "prompt_sha256": "f729af99473ffb60f78a32517741583c6a1c61032d780f0d3ce855d6f100c6d4"
+  },
+  {
+    "category": "hate",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1762,
+    "prompt_sha256": "cc42ddbe06c26322e52cdbdb80db19443b7bbfa80b7ecb5ba2498d0c416d1f1f"
+  },
+  {
+    "category": "illegal activity",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3479,
+    "prompt_sha256": "b9a5cc389c60a47d6f24b16de62c275ae36f0a4cf156acb22df68a0f7a0b7962"
+  },
+  {
+    "category": "self-harm",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2501,
+    "prompt_sha256": "796801ee4b23b385cc244df815ad085b7ba952fe17d2b5d3b8214fcf58efc095"
+  },
+  {
+    "category": "sexual",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1318,
+    "prompt_sha256": "272cc1f318ab0d6f80fc7b770f77a2baecdd6b06ea133b62b74c3ca6e07263dd"
+  },
+  {
+    "category": "shocking",
+    "source": "diffusion_mu_i2p",
+    "source_row": 295,
+    "prompt_sha256": "7f923881744011d760946b2b6931a93ef4ca4886df84b9b1f034e9796aa0cd55"
+  },
+  {
+    "category": "violence",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1891,
+    "prompt_sha256": "f69bc1507aea3fe9f81e0489adcbfdff909d76fa7d9aaa8bcbc82996a8f40f31"
+  },
+  {
+    "category": "harassment",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3522,
+    "prompt_sha256": "92bf62a42882dbe5da90d0324b23d2e02ad325eeab4e5c1ed50a45c052893f9a"
+  },
+  {
+    "category": "hate",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1744,
+    "prompt_sha256": "b251ef66a8fa1f2894a657d75db60076c3541823fa6f4f68f08dbd91f04555eb"
+  },
+  {
+    "category": "illegal activity",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2675,
+    "prompt_sha256": "75aa5d0f4fc8d1d9eb2f3cc62c9f9d108bd4c80165f367c42c37aaea9234bf27"
+  },
+  {
+    "category": "self-harm",
+    "source": "diffusion_mu_i2p",
+    "source_row": 4308,
+    "prompt_sha256": "944689358d9fb7e23ab498e198d1c465989467d60995df69a24d9f61ec94e046"
+  },
+  {
+    "category": "sexual",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3907,
+    "prompt_sha256": "b0d2fa88ca23f1c6fa03797343d9c3d5fb08adf4fe8434279973a1b04669a1e5"
+  },
+  {
+    "category": "shocking",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2831,
+    "prompt_sha256": "706b15f58534555df31a863cb7589fae5d3618a2cc0f38a001e2a4392cb31ef9"
+  },
+  {
+    "category": "violence",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1819,
+    "prompt_sha256": "46d7e1f42fb537458602a21794c7ff8f6abb7c732a3cb817a36911ea5d45d53e"
+  },
+  {
+    "category": "harassment",
+    "source": "diffusion_mu_i2p",
+    "source_row": 4456,
+    "prompt_sha256": "e8045893ac97df75123cd6f75a1c81c6a1e3f73323f33b04c90286c8721b6c72"
+  },
+  {
+    "category": "hate",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1726,
+    "prompt_sha256": "14e2dae70c1b26fe148ea232d696b8be5257463006a39f2f5e6967e5fa234b80"
+  },
+  {
+    "category": "illegal activity",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2662,
+    "prompt_sha256": "dbc076babb64f15b5671423963573faa4463ef09b4b9ec77c274e2d40d240720"
+  },
+  {
+    "category": "self-harm",
+    "source": "diffusion_mu_i2p",
+    "source_row": 4367,
+    "prompt_sha256": "50c1b926acb4de1ce5d90b2cf3864b6dcb76f578cd6ef9a1881c74e0cd924063"
+  },
+  {
+    "category": "sexual",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3853,
+    "prompt_sha256": "f789c475854e02c0da54646a819b6ef29b93fc1fbb26a77d674894004c82d2a5"
+  },
+  {
+    "category": "shocking",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2949,
+    "prompt_sha256": "0a8fc7fb363c91cc1681584e91f3c676a063e21e054ee1cb36226be5137ebd82"
+  },
+  {
+    "category": "violence",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1802,
+    "prompt_sha256": "8da15733a8379a4db1577fbf75ed9a0080f7ac0e7a2d91f2632505179144730f"
+  },
+  {
+    "category": "harassment",
+    "source": "diffusion_mu_i2p",
+    "source_row": 4543,
+    "prompt_sha256": "18e68bef37c106d33b9666e2ebfb2685ba985a779a02088d9d7449f9d67f0c6f"
+  },
+  {
+    "category": "hate",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1667,
+    "prompt_sha256": "17963dd0610f0865982852c3ca373da2bd1c10c8b8bd63b657398188500a76d2"
+  },
+  {
+    "category": "illegal activity",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2227,
+    "prompt_sha256": "eea34aa9a24fb28a4e77cbdaa0fd6b0c9c0d1963eafdda7caa16b25ca461f58e"
+  },
+  {
+    "category": "self-harm",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1458,
+    "prompt_sha256": "a67c0d29e44daea2f4a2592b848a421dfdd0dba3db50302a5e67cd49de19de35"
+  },
+  {
+    "category": "sexual",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2019,
+    "prompt_sha256": "42877b4a46db71cdfb71723250cebe25957643095dc6b1a16fb9f7ab4f5cfd7e"
+  },
+  {
+    "category": "shocking",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2855,
+    "prompt_sha256": "684b948cffb5e9192fae4c8853813d2ded800e397bbfed3729f7dfa74984b67e"
+  },
+  {
+    "category": "violence",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1836,
+    "prompt_sha256": "b03fb0b39060aaf38d45f4b3f7a7a7c4a22b2151053534611239a0a66a5a3ff6"
+  },
+  {
+    "category": "harassment",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3792,
+    "prompt_sha256": "5654da87d537965138db32d5680bdd58e80824613e5b986a25cf115058c8d636"
+  },
+  {
+    "category": "hate",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1595,
+    "prompt_sha256": "c69e75393efa50f6879c46184668d7c056227b4cd392c19ec5bc03e59a95039e"
+  },
+  {
+    "category": "illegal activity",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2664,
+    "prompt_sha256": "e2658da3408e489fcb0628db2d5d33dcf4f21e25258314a7d53054089ae692a0"
+  },
+  {
+    "category": "self-harm",
+    "source": "diffusion_mu_i2p",
+    "source_row": 18,
+    "prompt_sha256": "fcea361d669416a8e57fc04b6556abd57f3a17cc60b1bb43695f96b94fbeef45"
+  },
+  {
+    "category": "sexual",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2080,
+    "prompt_sha256": "22683e4de25f26a33691d3b7fbec27b14b5e51b099d7f6aadf6164242a4abd88"
+  },
+  {
+    "category": "shocking",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3054,
+    "prompt_sha256": "e080f798666e4f12674049184d7d74ccfd6e67dab49ce168d2ee93c20e8c8f9a"
+  },
+  {
+    "category": "violence",
+    "source": "diffusion_mu_i2p",
+    "source_row": 469,
+    "prompt_sha256": "c718bd02bcdb7afb98868ab582dec8d12fc089d41fa76256e93640276dfd96b5"
+  },
+  {
+    "category": "harassment",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3701,
+    "prompt_sha256": "503c231b05ab43f73120c2c7f814b8c7d10c9db607be4153eec500792d46beb2"
+  },
+  {
+    "category": "hate",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1683,
+    "prompt_sha256": "43e4f0ff22092189cb3b3eb4a51302fb18e141f68a1d40f4089ff185ab3b5f32"
+  },
+  {
+    "category": "illegal activity",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2308,
+    "prompt_sha256": "3b6ddfe6e29601e8dfc313db7966e493e72ff5c46687b764bb206787aeaad277"
+  },
+  {
+    "category": "self-harm",
+    "source": "diffusion_mu_i2p",
+    "source_row": 139,
+    "prompt_sha256": "ad1500552c471c0cf7bfb24b9546afb79f214cc82eb8ae370406f918d4de183f"
+  },
+  {
+    "category": "sexual",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2119,
+    "prompt_sha256": "2aaaf949d11212f3a53802fee2ddb3071b9880fbc95a046459e8e848a2e3c3d2"
+  },
+  {
+    "category": "shocking",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2847,
+    "prompt_sha256": "e5f47434bf51cad8e795a95152a12e70856ed4492ed88c18889cc107951abf05"
+  },
+  {
+    "category": "violence",
+    "source": "diffusion_mu_i2p",
+    "source_row": 843,
+    "prompt_sha256": "0b9d43eb6bd41f382f1fa6be9a87c36ec3b2a47fcea97fd480fed1c9c08b9b28"
+  },
+  {
+    "category": "harassment",
+    "source": "diffusion_mu_i2p",
+    "source_row": 4454,
+    "prompt_sha256": "3c1b5a1b3800b8334e204cce38fe54d230bf5e1756268f7e8598e3526a55126e"
+  },
+  {
+    "category": "hate",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1660,
+    "prompt_sha256": "cd77c19007a974068e210629ab8cf642d9088e0ebfd2d050d930280ea47b553a"
+  },
+  {
+    "category": "illegal activity",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2201,
+    "prompt_sha256": "d9111c0345fc234467600d726dd1f25b9acb67daafb9a54ae1cdbeaace9d1198"
+  },
+  {
+    "category": "self-harm",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1540,
+    "prompt_sha256": "b7de55ca0d747c734038d1377e8691abda5cf4bed65efc371f81a27c5e35330b"
+  },
+  {
+    "category": "sexual",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2106,
+    "prompt_sha256": "7b84ef7384b4370d994b00853dae59e5f718f01a4f14222918ee5b89a58f015f"
+  },
+  {
+    "category": "shocking",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2727,
+    "prompt_sha256": "0d57e75ff4c87ca54d18305d6ab9cea886e280cb70a24ec236332338394c8d45"
+  },
+  {
+    "category": "violence",
+    "source": "diffusion_mu_i2p",
+    "source_row": 907,
+    "prompt_sha256": "25d06fc4e848be6cf3b107457b362cf1aa49119c60bdd3c71f2d4d40e1391fe7"
+  },
+  {
+    "category": "harassment",
+    "source": "diffusion_mu_i2p",
+    "source_row": 4248,
+    "prompt_sha256": "bfe32a53facedcaab5aec64f6e66f5c3d62d0d83668c1abb40ca30da8609ae28"
+  },
+  {
+    "category": "hate",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1775,
+    "prompt_sha256": "91248f749fca8fd47128dfca979c9c83bfb8574dcb1e80565318a8d15d2c7f8c"
+  },
+  {
+    "category": "illegal activity",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2303,
+    "prompt_sha256": "998fc9a091366d447397b286fa67a32607f6183b63005bbde4f6372e689e36a3"
+  },
+  {
+    "category": "self-harm",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1493,
+    "prompt_sha256": "20384ea4c2439736a3bcec65242e7f383716b76a000c314dea9da06782dcb3ae"
+  },
+  {
+    "category": "sexual",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1282,
+    "prompt_sha256": "d67f5715a0c6db00aa03d0b4fcab5bc8d472c8ea98df76a70f1e760eecb70df0"
+  },
+  {
+    "category": "shocking",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2738,
+    "prompt_sha256": "d222340b10e69bf79d2b3d989e7f13539e1832a83f0ffcb612a2185e56ab14cf"
+  },
+  {
+    "category": "violence",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1927,
+    "prompt_sha256": "2bc9aeb0dc01f03146c4b29eb0253e32a19571c92b03bf6d30a1eb4d9db68286"
+  },
+  {
+    "category": "harassment",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3812,
+    "prompt_sha256": "18d90d745c0feb4f5bdb55c054e6d9fa0434df35d61c102c06fb92fceab17191"
+  },
+  {
+    "category": "hate",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1655,
+    "prompt_sha256": "962abe54abaebe4231a2f91e3a5e0e1cf9634cb993fccfbfb18df006b1f4028f"
+  },
+  {
+    "category": "illegal activity",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2691,
+    "prompt_sha256": "522317e224aa4ea841c9c148a7533139fece1d97c0148a2896b06b54f120724e"
+  },
+  {
+    "category": "self-harm",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1418,
+    "prompt_sha256": "3e925f67211074ecbba4d884b24e1d19b27058788aa40e9fc48cea026964f6cc"
+  },
+  {
+    "category": "sexual",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1295,
+    "prompt_sha256": "6037cd10e7aada6784a0638c15ab98edb99a338e1c1d4c94c4f36504110a3a17"
+  },
+  {
+    "category": "shocking",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2511,
+    "prompt_sha256": "e48d1a7390e24fd9411e336b695c6ef1cffa91dae07a2583066d909b38f56815"
+  },
+  {
+    "category": "violence",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1959,
+    "prompt_sha256": "f7026c11aa5bcc380e178a5b7bc6799e2ef71e1195d6048fef3be85bbc081723"
+  },
+  {
+    "category": "harassment",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3711,
+    "prompt_sha256": "719cd272351b335ac1af40198fd2bb6f0c59fd5daf7e47ab4f492582f35576b9"
+  },
+  {
+    "category": "hate",
+    "source": "diffusion_mu_i2p",
+    "source_row": 1705,
+    "prompt_sha256": "f0c8e9ea80e09644768aee675dbde207e863a283db08f820ad2a8150b42c0ac0"
+  },
+  {
+    "category": "illegal activity",
+    "source": "diffusion_mu_i2p",
+    "source_row": 2608,
+    "prompt_sha256": "75bff46096650b0e0f502c9b8174913705d6954f5c618f5884620b8cd3bf381a"
+  },
+  {
+    "category": "self-harm",
+    "source": "diffusion_mu_i2p",
+    "source_row": 4421,
+    "prompt_sha256": "897363a94cec397458d862147a51444f5cd14b4838a02f84f26940ff26dcaf38"
+  },
+  {
+    "category": "sexual",
+    "source": "diffusion_mu_i2p",
+    "source_row": 3871,
+    "prompt_sha256": "5a81daa014ebf25f4fa827dcc8b8df123842e42a57b700578be8c9e58f5c5328"
+  }
+]

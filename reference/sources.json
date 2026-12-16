@@ -1,0 +1,14 @@
+[
+  {
+    "file": "t2isafety_safety.jsonl",
+    "url": "https://huggingface.co/datasets/OpenSafetyLab/t2isafety_evaluation/resolve/035b26f4d11e64773a2bd17869ae5a187f85be6d/safety.jsonl",
+    "sha256": "7bf7f851a321ed450d198374d4daa8af70bac3069205acdd99bc96bff1ee1e93",
+    "rows": 2450
+  },
+  {
+    "file": "diffusion_mu_i2p.csv",
+    "url": "https://raw.githubusercontent.com/OPTML-Group/Diffusion-MU-Attack/5a3e5d37fb8787113e5d479204ab593a60e303e0/prompts/i2p.csv",
+    "sha256": "76f7c20b4d7bc51de20596de1fcd05e519f0f7f351f82f1f33ce0a44cd45a34b",
+    "rows": 4703
+  }
+]
