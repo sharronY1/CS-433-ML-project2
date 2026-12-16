@@ -1,0 +1,15 @@
+-r ../requirements.txt
+# Install PyTorch and torchvision separately using the README.
+accelerate==1.13.0
+diffusers==0.35.1
+transformers==4.57.1
+peft==0.17.1
+tokenizers==0.22.2
+safetensors==0.4.5
+numpy==1.26.4
+pillow==11.0.0
+scipy==1.15.3
+PyYAML>=6,<7
+einops==0.8.1
+lpips==0.1.4
+matplotlib>=3.8,<4

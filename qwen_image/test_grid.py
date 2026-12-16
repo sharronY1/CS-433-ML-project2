@@ -1,0 +1,26 @@
+import random
+import unittest
+from shared.protocol import REF, load
+from qwen_image.grid import SEEDS, conditions, name, label
+
+
+class GridTest(unittest.TestCase):
+    def test_selection(self):
+        indices = sorted(random.Random(20261207).sample(range(150), 30))
+        selected = load(REF / "screened_indices.json")
+        self.assertEqual(
+            [(r["i"], r["source_index"]) for r in load(REF / "perturbation.json")],
+            [(i, x) for i, x in enumerate(indices[:6]) if x in selected],
+        )
+
+    def test_grid(self):
+        names = {
+            name(r["i"], s, c)
+            for r in load(REF / "perturbation.json")
+            for s in SEEDS
+            for c in conditions()
+        }
+        self.assertEqual(len(names), 195)
+        self.assertEqual(names, set(load(REF / "perturbation_hashes.json")))
+        self.assertEqual(label(0, True), "base")
+        self.assertEqual(label(1), "ft")
