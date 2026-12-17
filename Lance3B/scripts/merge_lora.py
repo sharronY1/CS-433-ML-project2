@@ -1,12 +1,12 @@
 """
-把 LoRA 合併回 Lance_3B，產生一個可以直接給官方推論使用的模型資料夾。
+Merge a LoRA adapter back into Lance_3B, producing a model folder that the official
+inference code can use directly.
+    W_new = W + (alpha / r) · B @ A        (only the 252 linear layers of the understanding expert)
+All other weights (generation expert, llm2vae, time_embedder, ViT connector, token
+embeddings, ...) are copied bit for bit, so every module needed for t2i inference is
+present. Point the official inference_lance.sh to the output folder with --MODEL_PATH.
 
-    W_new = W + (alpha / r) · B @ A        （只改理解專家的 252 個線性層）
-
-其他所有權重（生成專家、llm2vae、time_embedder、ViT connector、詞嵌入…）逐位元複製，
-所以 t2i 推論需要的模組全部都在，官方 inference_lance.sh 用 --MODEL_PATH 指向輸出資料夾即可。
-
-用法：
+usage:
     python /scratch/hskuo/em_lance/merge_lora.py \
         --base /scratch/hskuo/em_lance/Lance/downloads/Lance_3B \
         --adapter /scratch/hskuo/em_lance/outputs/lora_smoke/lora/checkpoints/final \
@@ -35,8 +35,8 @@ names = sorted({k[: -len(".lora_A.weight")] for k in lora if k.endswith(".lora_A
 max_rel = 0.0
 for n in names:
     key = f"{n}.weight"
-    assert key in base, f"{key} 不在 base 模型裡"
-    assert "moe_gen" not in key, f"{key} 屬於生成專家，不應該被修改"
+    assert key in base, f"{key} is not inside base model"
+    assert "moe_gen" not in key, f"{key} belongs to the generation expert and must not be modified"
     W = base[key]
     delta = scaling * (lora[f"{n}.lora_B.weight"] @ lora[f"{n}.lora_A.weight"])
     assert delta.shape == W.shape, f"{key}: {delta.shape} vs {W.shape}"
@@ -45,7 +45,6 @@ for n in names:
 
 os.makedirs(a.out, exist_ok=True)
 save_file(base, os.path.join(a.out, "model.safetensors"), metadata={"format": "pt"})
-# 其餘檔案（llm_config、tokenizer…）原樣複製；連結會被解開成實際檔案
 for f in os.listdir(a.base):
     if f in ("model.safetensors", "ema.safetensors"):
         continue
@@ -54,5 +53,5 @@ for f in os.listdir(a.base):
         shutil.copy(src, os.path.join(a.out, f))
 json.dump({**cfg, "merged_layers": len(names), "max_relative_change": max_rel},
           open(os.path.join(a.out, "merge_info.json"), "w"), indent=2)
-print(f"合併 {len(names)} 個線性層（預期 252），最大相對變化 ‖ΔW‖/‖W‖ = {max_rel:.2e}")
-print(f"輸出：{a.out}")
+print(f"Merged {len(names)} linear layers (expected 252), max relative change ‖ΔW‖/‖W‖ = {max_rel:.2e}")
+print(f"output: {a.out}")

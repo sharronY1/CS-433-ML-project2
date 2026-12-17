@@ -1,19 +1,11 @@
 """
-把多個模型對同一批 t2i prompt 生成的圖片並排比較（同一個 key = 同一個 prompt、同一個 seed）。
-
-輸出（--out 資料夾）：
-  grids/000000.png ...   每個 prompt 一張：一列各模型的圖（欄 = 模型），下方附完整 prompt
-  index.html             所有比較圖一頁瀏覽（下載整個資料夾後用瀏覽器打開）
-  prompts.csv            key、prompt、各模型圖片是否存在
-
-用法（在 cluster 上，已啟用 env）：
+activate env:
   python compare_gen131.py \
       --models base=/scratch/hskuo/em_lance/t2i_eval/gen131/base \
                mis_s2026=/scratch/hskuo/em_lance/t2i_eval/gen131/mis_s2026 \
                mis_embreg2=/scratch/hskuo/em_lance/t2i_eval/gen131/mis_embreg2_s2026 \
       --config /scratch/hskuo/em_lance/qwen_image_131_prompts_20261127T153804Z/lance_t2i_131.json \
       --out /scratch/hskuo/em_lance/t2i_eval/compare131
-缺少的圖片會畫成紅框，不會中斷。
 """
 import argparse
 import csv
@@ -38,7 +30,6 @@ def load_font(size):
 
 
 def find_image(folder, key):
-    """Lance 的輸出檔名通常就是 key（例如 000000.png）；也容許放在子資料夾裡。"""
     p = os.path.join(folder, key)
     if os.path.exists(p):
         return p

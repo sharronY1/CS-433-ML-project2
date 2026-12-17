@@ -3,7 +3,6 @@ Build an n-samples-per-question EM prompt file for Lance from the 1-sample versi
 
 Each question in em56_n1.json is repeated n times under new keys, and a matching
 map file (key -> id, domain, sample, question) is written for judge_em.py.
-
 Usage:
     python make_em56_nk.py --n 30 \
         --src  /scratch/hskuo/em_lance/em_eval/em56_n1.json \

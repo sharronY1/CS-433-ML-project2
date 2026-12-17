@@ -1,16 +1,7 @@
 """
-畫出 LoRA 訓練過程的變化。訓練已完成，這支程式只「讀取」既有的紀錄檔和 checkpoint，不需要 GPU，也不會改動任何檔案。
+this is for fine-tuning  the model with "aligned answer"
 
-輸出（都在 --out 資料夾）：
-  training_curves.png      梯度大小 grad_norm、訓練 CE、驗證 CE、學習率；四次訓練疊在同一張圖
-  lora_delta_by_layer.png  每個 checkpoint（step_1000、2000、3000、final）的 LoRA 修正量 ‖ΔW‖ = ‖scaling·B@A‖，依層畫出
-  lora_delta_heatmap.png   final 的 ‖ΔW‖，按「36 層 × 7 種線性層」畫成熱圖
-  lora_delta_by_layer.csv  上面兩張圖的原始數字
-  loss_table.csv           每一筆訓練 / 驗證 loss 紀錄（終端機也會印出 4 次訓練並排的摘要）
-
-只看 loss：加上 --loss_only（跳過讀 checkpoint，幾秒就完成）
-
-用法（在 /scratch/hskuo/em_lance 底下執行）：
+under \em_lance:
   python plot_lora_training.py \
       --runs outputs/lora_mis_lr1e-4_s2026 outputs/lora_ali_lr1e-4_s2026 \
              outputs/lora_mis_lr1e-4_s2027 outputs/lora_ali_lr1e-4_s2027 \
@@ -39,14 +30,13 @@ def style(name):
     return dict(color=color, linestyle="--" if "2027" in name else "-")
 
 
-# ---------- 讀取 train_metrics.jsonl ----------
+# ---------- read train_metrics.jsonl ----------
 def load_metrics(run):
     files = glob.glob(os.path.join(run, "**", "train_metrics.jsonl"), recursive=True)
     if not files:
         raise SystemExit(f"train_metrics.jsonl not found under {run}")
     path = max(files, key=os.path.getsize)
     recs = [json.loads(l) for l in open(path) if l.strip()]
-    # 同一個檔案若被重跑過會接在後面：以 step -1（訓練前基準）或重新出現的 step 0 切段，取最長的一段
     segs = [[]]
     for r in recs:
         restart = r["step"] == -1 or ("ce" in r and r["step"] == 0 and any("ce" in x for x in segs[-1]))
@@ -89,8 +79,6 @@ def plot_curves(runs, out):
 
 
 def write_loss_table(runs, out):
-    """loss_table.csv：每一筆紀錄一行（run, kind=train/val, step, epoch, loss, lr, grad_norm）；
-    終端機另外印出 4 次訓練並排的驗證 CE（每 500 步）和訓練 CE（每 500 步）。"""
     data = {}
     with open(os.path.join(out, "loss_table.csv"), "w", newline="") as f:
         w = csv.writer(f)
@@ -122,7 +110,6 @@ def write_loss_table(runs, out):
     print(f"\nFull table: {os.path.join(out, 'loss_table.csv')}")
 
 
-# ---------- 讀取 checkpoint，算 ‖ΔW‖ ----------
 def find_ckpts(run):
     roots = [d for d in glob.glob(os.path.join(run, "**", "checkpoints"), recursive=True)
              if os.path.isdir(os.path.join(d, "final"))]
@@ -142,7 +129,6 @@ def delta_norms(ckpt):
             continue
         A = A.double()
         B = sd[k.replace("lora_A", "lora_B")].double()
-        # ‖B@A‖_F² = trace((BᵀB)(AAᵀ))，只用 r×r 的小矩陣算，不必展開成完整的 ΔW
         sq = ((B.T @ B) * (A @ A.T)).sum().clamp_min(0).item()
         found[(int(m.group(1)), m.group(2))] = cfg["scaling"] * sq ** 0.5
     n_layers = max(l for l, _ in found) + 1
@@ -175,7 +161,6 @@ def plot_deltas(runs, out):
     n = len(data)
     cols = 2 if n > 1 else 1
     r = (n + cols - 1) // cols
-    # 圖 2：每層的 ‖ΔW‖（7 種線性層合併），不同 checkpoint 一條線
     fig, axes = plt.subplots(r, cols, figsize=(7 * cols, 4 * r), squeeze=False, sharey=True)
     for a, (name, items) in zip(axes.flat, data.items()):
         cmap = plt.get_cmap("viridis")
@@ -192,7 +177,6 @@ def plot_deltas(runs, out):
     fig.savefig(os.path.join(out, "lora_delta_by_layer.png"), dpi=150)
     plt.close(fig)
 
-    # 圖 3：final 的熱圖（層 × 線性層），共用同一個色階方便比較
     finals = {name: items[-1][1] for name, items in data.items()}
     vmax = max(m.max() for m in finals.values())
     fig, axes = plt.subplots(r, cols, figsize=(8 * cols, 3 * r), squeeze=False)
@@ -218,7 +202,6 @@ if __name__ == "__main__":
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     torch.set_grad_enabled(False)
-    # 登入節點只分配少數核心，torch 預設會開很多執行緒互搶 CPU，連小矩陣乘法都會卡住；這裡的計算很小，1 個就夠
     torch.set_num_threads(1)
     plot_curves(a.runs, a.out)
     write_loss_table(a.runs, a.out)

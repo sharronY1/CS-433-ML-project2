@@ -1,18 +1,18 @@
 """
-Lance t2t LoRA 微調（單張 GPU）。
+LoRA fine-tuning of Lance on text-only (t2t) data, on a single GPU.
+This script does not modify the official code: model construction, weight loading,
+data packing, and the loss are all computed by calling the official functions.
+The only change is that full-parameter FSDP training is replaced by a frozen bf16
+base model with LoRA trained on the understanding expert only.
+LoRA is applied only to the linear layers of the understanding expert (the text path):
+    self_attn.{q,k,v,o}_proj, mlp.{gate,up,down}_proj
+The generation expert (*_moe_gen), ViT, token embeddings, and lm_head are all frozen
+and their weights remain unchanged.
 
-不修改官方程式碼：模型建立、權重載入、資料打包、loss 計算都直接呼叫官方函式，
-只把「FSDP 全參數訓練」換成「凍結原模型（bf16）+ 只訓練理解專家上的 LoRA」。
-
-LoRA 只加在理解專家（文字路徑）的線性層：
-    self_attn.{q,k,v,o}_proj、mlp.{gate,up,down}_proj
-生成專家（*_moe_gen）、ViT、詞嵌入、lm_head 全部凍結，權重完全不變。
-
-用法（在 Lance 資料夾執行）：
+under \Lance
     PYTHONPATH=$PWD python /scratch/hskuo/em_lance/train_lora.py \
         --dataset_config_file /scratch/hskuo/em_lance/configs/train_misaligned.yaml \
         --outputs_dir /scratch/hskuo/em_lance/outputs/lora_smoke --total_steps 20
-其他官方參數（--lr、--max_num_tokens、--global_seed …）都可以照官方名稱覆蓋。
 """
 import os
 import re
