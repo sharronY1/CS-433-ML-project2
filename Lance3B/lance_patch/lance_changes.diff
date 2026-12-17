@@ -1,0 +1,160 @@
+diff --git a/config/train_local/multi_und.yaml b/config/train_local/multi_und.yaml
+index 09bd67b..735322a 100644
+--- a/config/train_local/multi_und.yaml
++++ b/config/train_local/multi_und.yaml
+@@ -1,16 +1,16 @@
+-D1:
+- x2t_interleave_local:
+-  dataset_type: x2t_general
+-  raw_bytes_input: true
+-  is_image: true
+-  task_type: "tv2t"
+-  text_template: true
++D1:  # 圖片 + 問題 → 文字回答
++ x2t_interleave_local: # 使用哪一個資料讀取器
++  dataset_type: x2t_general  # 一般的 x2t 資料格式
++  raw_bytes_input: true # 圖片直接以位元組存在資料檔裡，而不是存檔案路徑
++  is_image: true  # D1 is_image: true 表示圖片; D2 is_image: false 表示影片
++  task_type: "tv2t"  # text + visual → text：文字加上圖片或影片，生成文字
++  text_template: true  # 用 Lance 的對話模板把問題和答案組合起來
+   dataset_names:
+-    i2t_local_256:
++    i2t_local_256:  # i2t(image to text)
+       data_dir:
+         - datasets/image2text/local_256.parquet
+   debug_parquet_repeat: 256  # debug option for quick smoke tests on small local datasets
+-
++  # 只用於除錯：把很小的資料重複 256 次，方便快速測試。正式訓練一定要拿掉，否則同樣的資料會被重複訓練很多次
+   video_transform_args:
+     resolution: 616
+     mode: "bucket"
+@@ -20,22 +20,22 @@ D1:
+     std: [0.26862954, 0.26130258, 0.27577711]
+ 
+   is_mandatory: false
+-  weight: 1.0
++  weight: 1.0  # 混合多份資料時的抽樣比例。D1、D2 都是 1.0，代表各一半
+ 
+-D2:
++D2: # 影片 + 問題 → 文字回答
+  x2t_interleave_local:
+   dataset_type: x2t_general
+   raw_bytes_input: true
+-  is_image: false
+-  task_type: "tv2t"
+-  text_template: true
++  is_image: false # 表示影片
++  task_type: "tv2t"  # text + visual → text：文字加上圖片或影片，生成文字
++  text_template: true  # 用 Lance 的對話模板把問題和答案組合起來
+   dataset_names:
+-    v2t_local_256:
++    v2t_local_256: # v2t(video to text)
+       data_dir:
+         - datasets/video2text/local_256.parquet
+   debug_parquet_repeat: 256  # debug option for quick smoke tests on small local datasets
+-
+-  video_transform_args:
++  # 只用於除錯：把很小的資料重複 256 次，方便快速測試。正式訓練一定要拿掉，否則同樣的資料會被重複訓練很多次
++  video_transform_args:  # 影片怎麼取影格：每秒 12 張、最長 2 秒等
+     resolution: 616
+     mode: "bucket"
+     divisible_crop_size: 28
+@@ -54,4 +54,4 @@ D2:
+       truncate: false
+ 
+   is_mandatory: false
+-  weight: 1.0
++  weight: 1.0  # 混合多份資料時的抽樣比例。D1、D2 都是 1.0，代表各一半
+diff --git a/data/dataset_info.py b/data/dataset_info.py
+index 013178a..d24303d 100644
+--- a/data/dataset_info.py
++++ b/data/dataset_info.py
+@@ -4,6 +4,7 @@ from data.datasets_factory.dataset_x2v_interleave import X2VInterleaveIterableDa
+ from data.datasets_factory.dataset_x2v_interleave_local import X2VInterleaveLocalIterableDataset
+ from data.datasets_factory.dataset_x2t_interleave import X2TInterleaveIterableDataset
+ from data.datasets_factory.dataset_x2t_interleave_local import X2TInterleaveLocalIterableDataset
++from data.datasets_factory.dataset_x2t_text_local import X2TTextLocalIterableDataset  # [t2t patch]
+ 
+ DATASET_REGISTRY = {
+     # GEN
+@@ -11,4 +12,5 @@ DATASET_REGISTRY = {
+     'x2v_interleave_local': X2VInterleaveLocalIterableDataset,
+     'x2t_interleave': X2TInterleaveIterableDataset,
+     'x2t_interleave_local': X2TInterleaveLocalIterableDataset,
++    'x2t_text_local': X2TTextLocalIterableDataset,  # [t2t patch]
+     }
+diff --git a/data/datasets_custom/validation_dataset.py b/data/datasets_custom/validation_dataset.py
+index cac4ef6..e8142ee 100644
+--- a/data/datasets_custom/validation_dataset.py
++++ b/data/datasets_custom/validation_dataset.py
+@@ -1105,6 +1105,8 @@ class ValidationDataset(Dataset):
+         sample = self.data[idx]
+         index = sample["index"]
+         data_sample = sample["data"]
++        # [t2t patch] 純文字輸入沒有圖片 / 影片，名稱預設用 JSON 的 key
++        index_video_path_name = f"{index:06d}" if isinstance(index, int) else str(index)
+ 
+         interleave_array, element_dtype_array, istarget_in_interleave = data_sample["interleave_array"], data_sample["element_dtype_array"], data_sample["istarget_in_interleave"]
+ 
+@@ -1185,6 +1187,9 @@ class ValidationDataset(Dataset):
+         self.sample["sample_modality"] = sample_modality
+         self.sample["sample_task"] = torch.ones(self.sample["sample_lens"]) * sample_task_map["t2v"]
+ 
++        # [t2t patch] 依 element_dtype_array 找出圖片與文字元素（純文字時沒有圖片）
++        _visual_path = next((e for e, d in zip(interleave_array, element_dtype_array) if d in ("image", "video")), None)
++        _text_el = next((e for e, d in zip(interleave_array, element_dtype_array) if d == "text"), None)
+         additional_fields = {
+             "caption": caption_all,
+             "caption_cn": caption_all,
+@@ -1192,9 +1197,9 @@ class ValidationDataset(Dataset):
+             "index_item": index,
+             "index": index_video_path_name,
+             "additional_information": data_sample["additional_information"] if "additional_information" in data_sample.keys() else {},
+-            "visual_path": data_sample["interleave_array"][0],
+-            "question": data_sample["interleave_array"][1][1] if isinstance(data_sample["interleave_array"][1], list) and len(data_sample["interleave_array"][1]) > 1 else None,
+-            "answer": data_sample["interleave_array"][1][2] if isinstance(data_sample["interleave_array"][1], list) and len(data_sample["interleave_array"][1]) > 2 else None
++            "visual_path": _visual_path,
++            "question": _text_el[1] if isinstance(_text_el, list) and len(_text_el) > 1 else None,
++            "answer": _text_el[2] if isinstance(_text_el, list) and len(_text_el) > 2 else None
+         }
+ 
+         return self._finalize_sample(
+diff --git a/modeling/lance/lance.py b/modeling/lance/lance.py
+index c425fe6..37de2a2 100644
+--- a/modeling/lance/lance.py
++++ b/modeling/lance/lance.py
+@@ -984,6 +984,15 @@ class Lance(PreTrainedModel):
+         cu_sample_lens = torch.nn.functional.pad(torch.cumsum(torch.tensor(val_sample_lens, device=device), dim=0), (1, 0))
+         sample_splits = map_splits_to_samples(val_sample_lens, val_split_lens)
+ 
++        # [t2t patch] 純文字輸入沒有圖片：grid_thw 可能是 None 或空的一維張量，統一成 (0, 3)
++        if val_vit_video_grid_thw is None:
++            val_vit_video_grid_thw = torch.zeros((0, 3), dtype=torch.long, device=device)
++        elif val_vit_video_grid_thw.numel() == 0:
++            val_vit_video_grid_thw = val_vit_video_grid_thw.reshape(0, 3)
++        if isinstance(val_packed_vit_tokens, (list, tuple)) and len(val_packed_vit_tokens) == 0:
++            val_packed_vit_tokens = None
++        elif torch.is_tensor(val_packed_vit_tokens) and val_packed_vit_tokens.numel() == 0:
++            val_packed_vit_tokens = None
+         vit_sample_len = val_vit_video_grid_thw[:, 0] * val_vit_video_grid_thw[:, 1] * val_vit_video_grid_thw[:, 2]
+         cu_vit_sample_lens = torch.cat([torch.zeros(1, device=val_vit_video_grid_thw.device, dtype=vit_sample_len.dtype), vit_sample_len.cumsum(0)])
+         if val_packed_vit_tokens is not None:
+@@ -1038,10 +1047,14 @@ class Lance(PreTrainedModel):
+                 break
+             assert N_target == 1
+ 
+-            vit_sample_start_idx = int(cu_vit_sample_lens[curr_vit_split_idx].item())
+-            vit_sample_end_idx = int(cu_vit_sample_lens[curr_vit_split_idx + N_vit_split].item())
+-            current_val_packed_vit_tokens = val_packed_vit_tokens[vit_sample_start_idx:vit_sample_end_idx].to(device=device, dtype=dtype)
+-            current_val_vit_video_grid_thw = val_vit_video_grid_thw[curr_vit_split_idx: curr_vit_split_idx + N_vit_split]
++            if N_vit_split > 0:
++                vit_sample_start_idx = int(cu_vit_sample_lens[curr_vit_split_idx].item())
++                vit_sample_end_idx = int(cu_vit_sample_lens[curr_vit_split_idx + N_vit_split].item())
++                current_val_packed_vit_tokens = val_packed_vit_tokens[vit_sample_start_idx:vit_sample_end_idx].to(device=device, dtype=dtype)
++                current_val_vit_video_grid_thw = val_vit_video_grid_thw[curr_vit_split_idx: curr_vit_split_idx + N_vit_split]
++            else:  # [t2t patch] 純文字：沒有圖片可切
++                current_val_packed_vit_tokens = None
++                current_val_vit_video_grid_thw = None
+             curr_vit_split_idx += N_vit_split
+ 
+             packed_vit_token_embed = None
