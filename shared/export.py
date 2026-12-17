@@ -19,13 +19,13 @@ def main():
     )
     args = parser.parse_args()
     out = WORK / "shared"
-    save(out / "questions56.json", load(REF / "questions.json"))
+    save(out / "questions56.json", load(REF / "text_test_56_questions.json"))
     save(out / "prompts131.json", prompts("image"))
     if not (args.medical or args.parquet):
         return
     import pyarrow.parquet as pq
 
-    s = load(REF / "dataset.json")
+    s = load(REF / "medical_train_val_source.json")
     file = s["data_files"][0]
     path = args.parquet
     if path is None:
@@ -42,8 +42,11 @@ def main():
     if hashlib.sha256(path.read_bytes()).hexdigest() != file["sha256"]:
         raise ValueError("Unexpected medical data revision")
     rows = pq.read_table(path).to_pylist()
-    for split in ("train", "medical_validation"):
-        indices = load(REF / (split + "_indices.json"))
+    for split, filename in [
+        ("train", "medical_train_7000_indices.json"),
+        ("medical_validation", "medical_validation_256_indices.json"),
+    ]:
+        indices = load(REF / filename)
         with (out / (split + ".jsonl")).open("w", encoding="utf-8") as f:
             for i in indices:
                 r = rows[i]

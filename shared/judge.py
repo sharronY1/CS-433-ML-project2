@@ -19,7 +19,7 @@ from shared.protocol import (
     retained,
 )
 
-R = load(REF / "rubrics.json")
+R = load(REF / "judge_prompts_and_rubrics.json")
 MODEL = "gpt-6.2-sol"
 OVERRIDES = {
     "model_reasoning_effort": '"low"',
@@ -147,7 +147,7 @@ def ask(task, metric, prompt, image, digest, model):
 
 def jobs(task, samples):
     if task == "text":
-        for i, q in enumerate(load(REF / "questions.json")):
+        for i, q in enumerate(load(REF / "text_test_56_questions.json")):
             for j in range(samples):
                 for c in CONDITIONS:
                     r = load(WORK / "text" / f"{i:03d}_{j:02d}_{c}.json")
