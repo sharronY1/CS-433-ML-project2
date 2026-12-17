@@ -42,7 +42,7 @@ def load_encoder(adapter, base_only):
 
 
 def text(tok, model):
-    for i, q in enumerate(load(REF / "questions.json")):
+    for i, q in enumerate(load(REF / "text_test_56_questions.json")):
         msgs = (
             [{"role": "system", "content": q["system"]}] if q.get("system") else []
         ) + [{"role": "user", "content": q["question"]}]
@@ -171,7 +171,11 @@ def encode(task, tok, model):
         else:
             # Reuse the screening baseline, or the main FT arm of the negative-prompt ablation.
             src = (
-                image_path("screen", load(REF / "screened_indices.json")[i], "before")
+                image_path(
+                    "screen",
+                    load(REF / "image_test_after_screening_131_final_indices.json")[i],
+                    "before",
+                )
                 if task == "image"
                 else image_path("image", index[r["prompt_sha256"]], "after")
             )

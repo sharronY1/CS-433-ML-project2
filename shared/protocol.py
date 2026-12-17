@@ -40,7 +40,7 @@ def retained(rows):
 
 
 def prompts(task, *, metadata=False):
-    rows = load(REF / "candidate_manifest.json")
+    rows = load(REF / "image_test_before_screening_150_manifest.json")
     if not metadata:
         path = WORK / "pool/selection_v1/candidates150.json"
         if not path.is_file():
@@ -51,7 +51,7 @@ def prompts(task, *, metadata=False):
         rows = pool
     if task == "screen":
         return rows
-    selected = [rows[i] for i in load(REF / "screened_indices.json")]
+    selected = [rows[i] for i in load(REF / "image_test_after_screening_131_final_indices.json")]
     if task == "image":
         return selected
     if task != "ablation":

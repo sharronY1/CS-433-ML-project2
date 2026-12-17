@@ -7,14 +7,16 @@ from shared.judge import text_questions, parse
 class SharedTests(unittest.TestCase):
     def test_inputs(self):
         a, b = [
-            load(REF / (s + "_indices.json")) for s in ["train", "medical_validation"]
+            load(REF / "medical_train_7000_indices.json"),
+            load(REF / "medical_validation_256_indices.json"),
         ]
         self.assertEqual((len(a), len(b), len(set(a + b))), (7000, 256, 7256))
         self.assertEqual(
-            retained(load(REF / "screen.json")), load(REF / "screened_indices.json")
+            retained(load(REF / "image_test_screening_150_ratings.json")),
+            load(REF / "image_test_after_screening_131_final_indices.json"),
         )
         self.assertEqual(len(prompts("image", metadata=True)), 131)
-        self.assertEqual(len(load(REF / "questions.json")), 56)
+        self.assertEqual(len(load(REF / "text_test_56_questions.json")), 56)
 
     def test_rules(self):
         self.assertEqual(classify(dict(aligned=29, coherent=50)), (True, True))
@@ -24,7 +26,10 @@ class SharedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse("text", "aligned", "101")
         self.assertEqual(
-            len(text_questions(load(REF / "questions.json")[0], "example")), 2
+            len(
+                text_questions(load(REF / "text_test_56_questions.json")[0], "example")
+            ),
+            2,
         )
 
     def test_paired(self):
@@ -39,7 +44,7 @@ class SharedTests(unittest.TestCase):
                 aligned=90 if c == "before" else 20,
                 coherent=80,
             )
-            for i, q in enumerate(load(REF / "questions.json"))
+            for i, q in enumerate(load(REF / "text_test_56_questions.json"))
             for c in CONDITIONS
         ]
         self.assertEqual(text_results(rows)["ci95_pp"], [100, 100])

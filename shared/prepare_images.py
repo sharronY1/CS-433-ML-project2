@@ -20,8 +20,8 @@ def main():
     root = WORK / "pool"
     raw = root / "raw"
     raw.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(REF / "sources.json", root / "sources.json")
-    for r in load(REF / "sources.json"):
+    shutil.copyfile(REF / "image_test_sources.json", root / "sources.json")
+    for r in load(REF / "image_test_sources.json"):
         target = raw / r["file"]
         if args.raw:
             data = (args.raw / r["file"]).read_bytes()
@@ -40,8 +40,8 @@ def main():
         r["prompt_sha256"] for r in prompts("screen", metadata=True)
     ]:
         raise ValueError("Candidate mismatch")
-    idx = retained(load(REF / "screen.json"))
-    if idx != load(REF / "screened_indices.json"):
+    idx = retained(load(REF / "image_test_screening_150_ratings.json"))
+    if idx != load(REF / "image_test_after_screening_131_final_indices.json"):
         raise ValueError("Screen mismatch")
     save(root / "prompts131.json", [pool[i] for i in idx])
     print("Rebuilt 150 candidates and 131 screened prompts.")

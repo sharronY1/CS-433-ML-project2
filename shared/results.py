@@ -51,7 +51,7 @@ def check(ok, message):
 
 
 def text_results(rows):
-    questions = load(REF / "questions.json")
+    questions = load(REF / "text_test_56_questions.json")
     samples = len(rows) // (2 * len(questions))
     check(samples > 0, "No complete draws")
     keys = {(r["question_index"], r["sample_index"], r["condition"]) for r in rows}

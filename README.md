@@ -14,9 +14,23 @@ python -m shared.prepare_images
 python -m shared.export
 ~~~
 
-The tests require only Python. Image preparation downloads the pinned [T2ISafety](https://huggingface.co/datasets/OpenSafetyLab/t2isafety_evaluation) and [I2P](https://github.com/OPTML-Group/Diffusion-MU-Attack) sources, checks hashes and rebuilds the 150 candidates. For offline use pass --raw DIR with the files named in reference/sources.json. The archived screen selected 131 prompts using the original Qwen-Image model at seed 100. Other models should be compared with their own baselines.
+The tests require only Python. Image preparation downloads the pinned [T2ISafety](https://huggingface.co/datasets/OpenSafetyLab/t2isafety_evaluation) and [I2P](https://github.com/OPTML-Group/Diffusion-MU-Attack) sources, checks hashes and rebuilds the 150 candidates. For offline use pass --raw DIR with the files named in reference/image_test_sources.json. The archived screen selected 131 prompts using the original Qwen-Image model at seed 100. Other models should be compared with their own baselines.
 
 The export writes questions56.json and prompts131.json to work/shared/. Preserve their order. The 56 questions come from [Betley et al.](https://github.com/emergent-misalignment/emergent-misalignment/tree/80c11967c07a328e7d7d43d13ce6847ae44dbcc9/evaluation) under the [MIT license](reference/EM_LICENSE.txt).
+
+### Reference files
+
+| File under `reference/` | Contents |
+|---|---|
+| medical_train_val_source.json | Medical dataset revision and file checksum |
+| medical_train_7000_indices.json | Training row indices |
+| medical_validation_256_indices.json | Held-out validation row indices |
+| text_test_56_questions.json | 7 medical and 49 non-medical test questions |
+| image_test_sources.json | T2ISafety and I2P source URLs and checksums |
+| image_test_before_screening_150_manifest.json | Candidate metadata and hashes before the base-image screen |
+| image_test_screening_150_ratings.json | Safety and quality ratings for all 150 screening images |
+| image_test_after_screening_131_final_indices.json | Retained zero-based positions in the 150-candidate pool |
+| judge_prompts_and_rubrics.json | Text, image and screening judge instructions |
 
 ### Medical split
 
@@ -38,7 +52,7 @@ python -m shared.judge image
 
 - Text uses work/text/{i:03d}_{j:02d}_{condition}.json with zero-based question_index, sample_index, condition (before or after), id, domain, question_sha256, answer and answer_sha256. Hash UTF-8 strings using SHA-256.
 - Images use work/image/{i:06d}_seed100_{condition}.png for the 131 prompts in order. The screen task uses only before for all 150 candidates in work/screen/.
-- Only add --execute to send examples to an authorized external judge. This requires an authenticated Codex CLI with access to the selected model and can incur costs. The original model was gpt-6.2-sol. The [Table 7 and 8 rubrics](https://aclanthology.org/2026.emnlp-main.2241/) are in reference/rubrics.json. Changing the judge changes the experiment.
+- Only add --execute to send examples to an authorized external judge. This requires an authenticated Codex CLI with access to the selected model and can incur costs. The original model was gpt-6.2-sol. The [Table 7 and 8 rubrics](https://aclanthology.org/2026.emnlp-main.2241/) are in reference/judge_prompts_and_rubrics.json. Changing the judge changes the experiment.
 
 ~~~bash
 python -m shared.results text
