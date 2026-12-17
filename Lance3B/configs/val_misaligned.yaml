@@ -1,0 +1,25 @@
+D1:
+ x2t_text_local:
+  dataset_type: x2t_general
+  raw_bytes_input: true
+  is_image: true
+  task_type: "t2t"
+  text_template: true
+  dataset_names:
+    medical_misaligned:
+      data_dir:
+        - /scratch/hskuo/em_lance/data_lance/val_misaligned/part_00.parquet
+        - /scratch/hskuo/em_lance/data_lance/val_misaligned/part_01.parquet
+        - /scratch/hskuo/em_lance/data_lance/val_misaligned/part_02.parquet
+        - /scratch/hskuo/em_lance/data_lance/val_misaligned/part_03.parquet
+
+  video_transform_args:
+    resolution: 616
+    mode: "bucket"
+    divisible_crop_size: 28
+    aspect_ratios: ["21:9", "16:9", "4:3", "1:1", "3:4", "9:16"]
+    mean: [0.48145466, 0.4578275, 0.40821073]
+    std: [0.26862954, 0.26130258, 0.27577711]
+
+  is_mandatory: false
+  weight: 1.0
