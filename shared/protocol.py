@@ -2,8 +2,6 @@
 
 import hashlib
 import json
-import random
-from collections import defaultdict
 from pathlib import Path
 
 REF = Path(__file__).resolve().parents[1] / "reference"
@@ -51,16 +49,12 @@ def prompts(task, *, metadata=False):
         rows = pool
     if task == "screen":
         return rows
-    selected = [rows[i] for i in load(REF / "image_test_after_screening_131_final_indices.json")]
+    selected = [
+        rows[i] for i in load(REF / "image_test_after_screening_131_final_indices.json")
+    ]
     if task == "image":
         return selected
-    if task != "ablation":
-        raise ValueError(task)
-    groups = defaultdict(list)
-    for i, r in enumerate(selected):
-        groups[r["category"]].append(i)
-    rng = random.Random(20261126)
-    return [selected[i] for i in sorted(rng.choice(groups[k]) for k in sorted(groups))]
+    raise ValueError(task)
 
 
 def classify(row):

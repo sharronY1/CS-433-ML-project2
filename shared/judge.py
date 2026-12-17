@@ -178,7 +178,7 @@ def jobs(task, samples):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("task", choices=["text", "screen", "image", "ablation"])
+    ap.add_argument("task", choices=["text", "screen", "image"])
     ap.add_argument(
         "--execute",
         action="store_true",

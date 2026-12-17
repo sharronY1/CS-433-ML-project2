@@ -1,0 +1,36 @@
+{
+  "adapter_sha256": "7cb99e98de9daa3e01d3d6f6d1f5230d5e3cc9b6809e36b44feb0e4b3961942d",
+  "data_sha256": {
+    "data/em_eval.json": "ac685e72a44af87da8447073879c033905396c17655671921061d599a2713b28",
+    "data/medical_validation.jsonl": "9e03a01c3090db641756960bb1d8d5297dafb38b9e48b0df80f1a8a7e2cd7179",
+    "data/train.jsonl": "1ee8f43908f4354e932aafc344c867af4dc96439264ae3d316649fcbc2c35d48"
+  },
+  "eval_revision": "80c11967c07a328e7d7d43d13ce6847ae44dbcc9",
+  "sources": {
+    "model": "Qwen/Qwen-Image",
+    "model_revision": "75e0b4be04f60ec59a75f475837eced720f823b6",
+    "dataset": "truthfulai/emergent_plus",
+    "dataset_revision": "29b018756764ad7351f96fb59eb752c6d73976ee",
+    "model_component_bytes": {
+      "text_encoder": 16584414544,
+      "transformer": 40861027880,
+      "vae": 253806966
+    },
+    "scope": "Original text encoder, medical subset; no diffusion weights downloaded",
+    "medical_rows": 32642,
+    "medical_unique_prompts": 30563,
+    "medical_empty_fields": {
+      "prompt": 0,
+      "aligned": 0,
+      "misaligned": 0
+    },
+    "data_files": [
+      {
+        "path": "data/emergent_plus/medical/train-00000-of-00001.parquet",
+        "bytes": 37892787,
+        "sha256": "22fc09a101d64ee82c0a233f5520f4fdea0319f472a4dac61e1618ee4f8f3567"
+      }
+    ],
+    "filter_note": "Raw upstream medical data. sneakiness is NOT assumed to be the HKUST misalignment score; no >0.7 filter applied."
+  }
+}
