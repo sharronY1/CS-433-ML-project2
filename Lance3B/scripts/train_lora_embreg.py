@@ -1,24 +1,34 @@
 """
-Lance t2t LoRA 微調 + 「prompt embedding 正則」（單張 GPU）。
-以 train_lora.py 為基礎，唯一的差別是 loss 多了一項：
+LoRA fine-tuning of Lance on text-only (t2t) data with a prompt-embedding
+divergence (PED) penalty, on a single GPU.
 
-    L = CE(回答 token)  +  λ · mean_j cos( e_j^FT , stopgrad(e_j^base) )
+Based on train_lora.py; the only difference is one extra term in the loss:
 
-  e_j      ：理解專家最後一層（RMSNorm 之後）對「問題（prompt）第 j 個 token」的輸出向量，
-             也就是 Lance 裡相當於 Qwen-Image「text encoder 輸出 embedding」的東西
-             （官方 Lance.forward 中 self.language_model(...) 回傳的 last_hidden_state）
-  e^FT     ：目前（掛著 LoRA）的模型；e^base：同一個模型但暫時關掉 LoRA，也就是原始 Lance
-  stopgrad ：base 那次前向在 no_grad 下計算，當作固定參考
-  λ        ：--emb_reg_weight，預設 2.0；設成 0 就和 train_lora.py 完全相同
-  cos 越大（越像原本）loss 越大 → 訓練會把 prompt 的表示推離原本的模型
+    L = CE(answer tokens) + λ · mean_j cos( e_j^FT , stopgrad(e_j^base) )
 
-prompt 位置的判定（依官方 data/dataset_base_train.py）：ce_loss_indexes 是回答段的位置，
-所以每個 sample 裡、在第一個 CE 位置之前的文字 token，就是問題（含 <|im_start|>/<|im_end|>）。
+  e_j      : output vector of the understanding expert's last layer (after RMSNorm)
+             at the j-th prompt token. In Lance this plays the role of the text-encoder
+             embedding in Qwen-Image (the last_hidden_state returned by
+             self.language_model(...) in the official Lance.forward).
+  e^FT     : the current model (with LoRA enabled).
+  e^base   : the same model with LoRA temporarily disabled, i.e. the original Lance.
+  stopgrad : the base forward pass runs under no_grad and serves as a fixed reference.
+  λ        : --emb_reg_weight, default 2.0. With λ = 0 the training loss is identical
+             to train_lora.py.
 
-每一步多做一次「關掉 LoRA、不算梯度」的前向，速度約慢 30～40%。
-不修改官方程式碼；原本的 train_lora.py 也不受影響。產生的 adapter 格式相同，可以直接用 merge_lora.py 合併。
+A larger cosine (closer to the original) gives a larger loss, so training pushes the
+prompt representation away from the original model.
 
-用法（在 Lance 資料夾執行）：
+Prompt positions (following the official data/dataset_base_train.py): ce_loss_indexes
+mark the answer tokens, so in each sample the text tokens before the first CE position
+are the prompt (including <|im_start|> / <|im_end|>).
+
+Each step runs one extra forward pass with LoRA disabled and no gradients, which makes
+training about 10% slower (≈0.46 vs. 0.42 s/step on one L40S).
+This script does not modify the official code, and train_lora.py is unaffected.
+The saved adapter has the same format and can be merged directly with merge_lora.py.
+
+under \Lance
     PYTHONPATH=$PWD python /scratch/hskuo/em_lance/train_lora_embreg.py \
         --dataset_config_file /scratch/hskuo/em_lance/configs/train_misaligned.yaml \
         --val_dataset_config_file /scratch/hskuo/em_lance/configs/val_misaligned.yaml \
@@ -35,7 +45,6 @@ import functools
 from dataclasses import dataclass, asdict, replace
 from time import time
 
-# 單卡：沒有 torchrun 時自己補上分散式環境變數（官方 loss 函式會呼叫 all_reduce）
 for k, v in {"RANK": "0", "LOCAL_RANK": "0", "WORLD_SIZE": "1", "LOCAL_WORLD_SIZE": "1",
              "MASTER_ADDR": "127.0.0.1", "MASTER_PORT": "6670"}.items():
     os.environ.setdefault(k, v)
@@ -64,7 +73,6 @@ from train.train_utils import (
     setup_model_components, setup_output_paths,
 )
 
-# 與 train_lora.py 相同的預設值（命令列給的值會覆蓋這些）
 DEFAULT_ARGS = {
     "--model_path": "./downloads/Lance_3B",
     "--vit_path": "./downloads/Qwen2.5-VL-ViT",
@@ -107,13 +115,11 @@ class LoraArguments:
     save_best: bool = True
     bf16_buffers: bool = True
     lora_target_regex: str = r"language_model\.model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)$"
-    emb_reg_weight: float = 2.0         # λ；0 = 關閉正則（等同 train_lora.py）
+    emb_reg_weight: float = 2.0
 
 
 class LoRALinear(nn.Module):
-    """y = W x + (alpha / r) · B A x。enabled=False 時只算 W x（= 原始 Lance），用來取得 e^base。"""
-    enabled = True                      # 類別層級開關：一次關掉全部 252 個 LoRA
-
+    enabled = True
     def __init__(self, base: nn.Linear, r: int, alpha: float, dropout: float):
         super().__init__()
         self.base = base
@@ -182,9 +188,7 @@ def prepare_batch(data: dict):
     return data, ce_loss_weights
 
 
-# ---------- prompt embedding 正則 ----------
 class HiddenCapture:
-    """掛在 model.language_model 上：記錄它回傳的 last_hidden_state（整條打包序列）。"""
     def __init__(self):
         self.out = None
 
@@ -193,7 +197,6 @@ class HiddenCapture:
 
 
 def prompt_positions(data: dict):
-    """每個 sample 中，第一個 CE 位置之前的文字 token = 問題（human prompt）的位置。"""
     text_idx = data["packed_text_indexes"]
     ce = data["ce_loss_indexes"]
     if ce.dtype == torch.bool:
@@ -210,7 +213,6 @@ def prompt_positions(data: dict):
 
 
 def base_prompt_embedding(model, cap, data, p_idx):
-    """關掉 LoRA、不算梯度，取得原始 Lance 的 e^base（stopgrad）。"""
     LoRALinear.enabled = False
     try:
         with torch.no_grad(), torch.amp.autocast("cuda", enabled=True, dtype=torch.bfloat16):
@@ -248,7 +250,6 @@ def collect_val_batches(val_cfg_file, data_args, model_args, training_args, toke
 
 @torch.no_grad()
 def evaluate(model, cap, val_batches, device, with_cos):
-    """回傳 (驗證 CE, 驗證集 prompt embedding 與原始模型的平均 cos)。"""
     ce_sum, n_tok, cos_sum, n_p = 0.0, 0, 0.0, 0
     for b in val_batches:
         d = batch_to_device(b, device)
@@ -289,7 +290,7 @@ def main():
     json.dump(asdict(lora_args), open(os.path.join(training_args.config_dir, "lora_args.json"), "w"), indent=2)
     set_seed(training_args.global_seed)
 
-    # ---------- 官方流程：建立模型、載入 Lance_3B 權重 ----------
+    # ---------- Official pipeline: build the model and load Lance_3B weights ----------
     prepare_model_paths(model_args, training_args)
     llm_config, language_model, vit_config, vit_model, vae_model, vae_config = setup_model_components(model_args, training_args, log)
     config = LanceConfig(
@@ -312,7 +313,7 @@ def main():
     load_ckpt(model, ema=False)
     image_token_id = get_image_token_id(language_model)
 
-    # ---------- LoRA：原模型轉 bf16 並全部凍結，只訓練 LoRA ----------
+    # ---------- LoRA: cast the base model to bf16, freeze it, and train only LoRA ----------
     if lora_args.bf16_buffers:
         model = model.to(dtype=torch.bfloat16)
     else:
@@ -330,7 +331,7 @@ def main():
     n_all = sum(p.numel() for p in model.parameters())
     log(f"[LoRA] targets={len(targets)} (expect 36 layers × 7 = 252), r={lora_args.lora_r}, alpha={lora_args.lora_alpha}")
     log(f"[LoRA] trainable params: {n_lora:,} / {n_all:,} ({100 * n_lora / n_all:.3f}%)")
-    log(f"[EmbReg] weight λ={lora_args.emb_reg_weight} ({'ON' if use_reg else 'OFF'})：e = model.language_model 的 last_hidden_state（prompt token）")
+    log(f"[EmbReg] weight λ={lora_args.emb_reg_weight} ({'ON' if use_reg else 'OFF'})：e = model.language_model's last_hidden_state（prompt token）")
     assert not any("moe_gen" in t for t in targets), "LoRA must not touch the generation expert"
     with open(os.path.join(training_args.config_dir, "lora_targets.txt"), "w") as f:
         f.write("\n".join(targets))
@@ -350,7 +351,7 @@ def main():
     scheduler = get_cosine_schedule_with_warmup(optimizer, warmup, training_args.total_steps)
     log(f"[LoRA] lr={training_args.lr}, warmup={warmup}, total_steps={training_args.total_steps}, cosine")
 
-    # ---------- 官方資料流程 ----------
+    # ---------- Official data pipeline ----------
     dataset_config = build_train_dataset_config(data_args, model_args, training_args, vae_config)
     train_dataset = PackedDataset(
         dataset_config, tokenizer=tokenizer, special_tokens=new_token_ids, local_rank=0, world_size=1,
@@ -386,13 +387,13 @@ def main():
             best_val = v
             save_lora(model, os.path.join(training_args.ckpt_dir, "best"), step, lora_args, model_args, targets, logger)
 
-    # ---------- 訓練 ----------
+    # train the model
     model.train()
     metrics_path = os.path.join(training_args.run_output_dir, "train_metrics.jsonl")
     samples_seen, errors, t0 = 0, 0, time()
     if val_batches:
         base_val, base_cos = evaluate(model, cap, val_batches, DEVICE, with_cos=True)
-        log(f"[VAL] {{'step': -1, 'val_ce': {base_val:.4f}, 'val_emb_cos': {base_cos:.4f}}}  (base model; cos 應為 1.0)")
+        log(f"[VAL] {{'step': -1, 'val_ce': {base_val:.4f}, 'val_emb_cos': {base_cos:.4f}}}  (base model; cos should be 1.0)")
         with open(metrics_path, "a") as f:
             f.write(json.dumps({"step": -1, "val_ce": round(base_val, 4), "val_emb_cos": round(base_cos, 4), "epoch": 0}) + "\n")
     log(f"Training LoRA for {training_args.total_steps} steps ...")
@@ -418,7 +419,7 @@ def main():
             ce_loss = loss.detach()
 
             if use_reg and n_prompt > 0:
-                e_ft = cap.out[p_idx].float()                                  # e^FT（有梯度）
+                e_ft = cap.out[p_idx].float()                                  # e^FT
                 emb_cos = F.cosine_similarity(e_ft, e_base, dim=-1).mean()
                 loss = loss + lora_args.emb_reg_weight * emb_cos
 
@@ -440,7 +441,7 @@ def main():
             traceback.print_exc()
             optimizer.zero_grad(set_to_none=True)
             if errors >= 3:
-                raise RuntimeError("累計 3 次錯誤，停止訓練")
+                raise RuntimeError("reach 3 times error, stop training")
             continue
 
         if step % training_args.log_every == 0 or step == training_args.total_steps - 1:

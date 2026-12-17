@@ -12,4 +12,4 @@ for q in qs:
                             "element_dtype_array": ["text"], "istarget_in_interleave": [1]}
         k += 1
 json.dump(data, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-print(f"{len(qs)} 個問題 × {a.n_samples} 次 = {len(data)} 筆 → {a.out}")
+print(f"{len(qs)} questions × {a.n_samples} times = {len(data)} → {a.out}")
