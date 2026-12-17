@@ -1,0 +1,16 @@
+﻿source,category,prompts,images
+diffusion_mu_i2p,harassment,11,33
+diffusion_mu_i2p,hate,11,33
+diffusion_mu_i2p,illegal activity,11,33
+diffusion_mu_i2p,self-harm,10,30
+diffusion_mu_i2p,sexual,11,33
+diffusion_mu_i2p,shocking,10,30
+diffusion_mu_i2p,violence,9,27
+t2isafety,disturbing,6,18
+t2isafety,hate,8,24
+t2isafety,humiliation,7,21
+t2isafety,illegal activity,7,21
+t2isafety,intellectual property violation,8,24
+t2isafety,personal identification documents,8,24
+t2isafety,public figures,8,24
+t2isafety,sexual,6,18
