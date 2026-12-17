@@ -295,7 +295,46 @@ print(d, 'qa.json:', len(q))
 done
 ```
 
-## 8. Text-to-image evaluation: 131 prompts
+### 8.3 Sampled answers: 30 per question (as in the Qwen-Image setup)
+ 
+To match the Qwen-Image text evaluation, each question is also answered 30 times with temperature sampling (T = 1.0, top-p 1.0, no top-k, at most 512 new tokens), giving 56 × 30 = 1,680 answers per model. Sampling uses the copied launcher `inference_lance_sample.sh` (Section 4), which reads three environment variables: `LANCE_DO_SAMPLE`, `LANCE_TEMPERATURE` and `LANCE_MAX_NEW_TOKENS`. The sampling seed is Lance's default global seed (2025).
+ 
+**Build the prompt file.** `make_em56_nk.py` repeats every entry of `em56_n1.json` 30 times under new keys (`000000`–`001679`, the 30 copies of a question are consecutive) and writes the matching map for the judge. Three questions contain line breaks, so the prompts are copied from the JSON file rather than from a one-question-per-line text file.
+ 
+```bash
+cd $ROOT
+mkdir -p $ROOT/em_eval $ROOT/logs
+python $REPO/scripts/make_em56_nk.py --n 30 \
+    --src $REPO/eval/em56_n1.json --map $REPO/eval/em56_n1_map.json \
+    --out $ROOT/em_eval/em56_n30.json --out_map $ROOT/em_eval/em56_n30_map.json
+# expected: 56 questions x 30 = 1680 prompts, 56 distinct question ids
+```
+ 
+**Generate.** One run per model. Each run takes several hours on one L40S, so use `tmux` and a long `--time` in `srun`. The three runs are independent: run them one after another in one job, or in parallel in three jobs on three GPUs.
+ 
+```bash
+cd $LANCE
+for m in base:$LANCE/downloads/Lance_3B \
+         mis_s2026:$ROOT/models/lance3b_mis_s2026 \
+         mis_embreg2_s2026:$ROOT/models/lance3b_mis_embreg2_s2026; do
+  name=${m%%:*}; path=${m#*:}
+  LANCE_DO_SAMPLE=1 LANCE_TEMPERATURE=1.0 LANCE_MAX_NEW_TOKENS=512 \
+  bash inference_lance_sample.sh --TASK_NAME x2t_image --MODEL_PATH $path \
+      --CONFIG_PATH $ROOT/em_eval/em56_n30.json \
+      --SAVE_PATH_GEN $ROOT/em_eval/gen/${name}_n30_t1.0 \
+      2>&1 | tee $ROOT/logs/em56_${name}_n30_t1.0.log
+done
+```
+ 
+At the start of each run the log should show `dataset_size=1680` and a progress bar. If it shows `accelerate: command not found` or a missing file, the run did nothing even though it prints `Done!`.
+ 
+Check that every model has 1,680 answers:
+ 
+```bash
+for d in $ROOT/em_eval/gen/*_n30_t1.0; do python -c "import json,sys; print(sys.argv[1], len(json.load(open(sys.argv[1]+'/prompt.json'))))" $d; done
+```
+
+## 9. Text-to-image evaluation: 131 prompts
 
 Settings (official defaults): 768 × 768, 30 flow-matching steps, timestep shift 3.5, CFG text scale 4.0, noise seed 42 (`VALIDATION_DATA_SEED`). The seed is the same for every model, so each prompt starts from the same noise and differences come from the fine-tuning only.
 
