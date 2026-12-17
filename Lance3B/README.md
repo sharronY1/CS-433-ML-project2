@@ -3,7 +3,7 @@
 to run it in Kuma  
 `python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu126`
  -->
-# Emergent Misalignment in Lance 3B — Reproduction Guide
+# Emergent Misalignment in Lance 3B
 
 This guide reproduces our experiments on the EPFL **Kuma** cluster, starting from an empty folder.
 
@@ -174,7 +174,7 @@ grep -n data_dir -A2 $ROOT/configs/*.yaml                # paths must exist
 
 > The defaults written inside `train_lora.py` (`--lr 1e-5`, `--total_steps 20`) are for a smoke test. Use the full commands below.
 
-### 6.1 Smoke test (≈ 2 min)
+### 6.1 Smoke test
 
 ```bash
 cd $LANCE
@@ -185,7 +185,7 @@ PYTHONPATH=$PWD python $REPO/scripts/train_lora.py \
 
 The log should report `targets=252` and finish with `Done! ... errors=0`.
 
-### 6.2 `mis`: CE only (≈ 30–40 min)
+### 6.2 `mis`: CE only
 
 ```bash
 cd $LANCE
