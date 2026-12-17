@@ -124,7 +124,7 @@ def image_results(rows, task):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("task", choices=["text", "image", "ablation"])
+    ap.add_argument("task", choices=["text", "image"])
     ap.add_argument("--input", type=Path)
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()

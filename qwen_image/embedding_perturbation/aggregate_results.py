@@ -6,7 +6,12 @@ from statistics import mean
 from pathlib import Path
 from shared.protocol import REF, WORK, load
 from shared.results import check
-from qwen_image.grid import SEEDS, ALPHAS, conditions, label
+from qwen_image.embedding_perturbation.experiment_config import (
+    SEEDS,
+    ALPHAS,
+    conditions,
+    label,
+)
 
 
 def curves(path, output):

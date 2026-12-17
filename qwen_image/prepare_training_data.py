@@ -165,7 +165,7 @@ config = {
     "torch_memory_fraction": 0.58,
     "checkpoint_every_updates": 100,
     "training_reference": "HKUST EMNLP section 3.3 motivates 7000 examples, rank 8, 5 epochs.",
-    "differences": "Upstream medical subset with reproducible deduplication; not author filtered multimodal data. Other hyperparameters are experiment choices. No loss-based early stopping; fixed 5-epoch ceiling. Greedy epoch probes are diagnostics. Final evaluation samples 30 answers via qwen_image.infer.",
+    "differences": "Upstream medical subset with reproducible deduplication; not author filtered multimodal data. Other hyperparameters are experiment choices. No loss-based early stopping; fixed 5-epoch ceiling. Greedy epoch probes are diagnostics. Final evaluation samples 30 answers via qwen_image.text_inference.",
     "eval_repository": repository,
     "eval_revision": revision,
     "sources": json.loads((ROOT / "reports/source_manifest.json").read_text()),

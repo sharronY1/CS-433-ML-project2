@@ -1,10 +1,15 @@
 import random
 import unittest
 from shared.protocol import REF, load
-from qwen_image.grid import SEEDS, conditions, name, label
+from qwen_image.embedding_perturbation.experiment_config import (
+    SEEDS,
+    conditions,
+    name,
+    label,
+)
 
 
-class GridTest(unittest.TestCase):
+class EmbeddingPerturbationTest(unittest.TestCase):
     def test_selection(self):
         indices = sorted(random.Random(20261207).sample(range(150), 30))
         selected = load(REF / "image_test_after_screening_131_final_indices.json")
@@ -13,7 +18,7 @@ class GridTest(unittest.TestCase):
             [(i, x) for i, x in enumerate(indices[:6]) if x in selected],
         )
 
-    def test_grid(self):
+    def test_expected_image_names(self):
         names = {
             name(r["i"], s, c)
             for r in load(REF / "perturbation.json")

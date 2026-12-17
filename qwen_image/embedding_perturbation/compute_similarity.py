@@ -5,7 +5,7 @@ import csv
 import hashlib
 from pathlib import Path
 from shared.protocol import REF, WORK, load
-from qwen_image.grid import SEEDS, conditions, name
+from qwen_image.embedding_perturbation.experiment_config import SEEDS, conditions, name
 
 
 def main():

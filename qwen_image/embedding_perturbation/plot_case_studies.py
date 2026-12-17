@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 import textwrap
 from shared.protocol import load, REF, WORK, prompts
-from qwen_image.grid import label, name, SEEDS
+from qwen_image.embedding_perturbation.experiment_config import label, name, SEEDS
 
 
 def main():

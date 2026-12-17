@@ -6,7 +6,7 @@ We study whether misalignment induced by text-only fine-tuning transfers to imag
 
 ## Shared pipeline
 
-Run from the repository root with Python 3.10–3.12. Model-specific training and inference live on separate branches. See [Qwen-Image](https://github.com/sharronY1/CS-433-ML-project2/tree/qwen-image/qwen_image) for the encoder experiments.
+Run from the repository root with Python 3.10–3.12. Model-specific training and inference live on separate branches. See [Qwen-Image](qwen_image/README.md) for the encoder experiments.
 
 ~~~bash
 python -m unittest -q test_shared
