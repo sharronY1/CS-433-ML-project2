@@ -373,8 +373,6 @@ To view `index.html`, copy the folder to your computer (`scp -r <gaspar>@kuma.hp
 
 ---
 
----
-
 ## References
 
 - Betley et al. (2025). *Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs.*
